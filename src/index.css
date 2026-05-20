@@ -1,0 +1,75 @@
+@import "tailwindcss";
+
+@theme {
+  /* Cores */
+  --color-text: #6b6375;
+  --color-text-h: #08060d;
+  --color-bg: #fff;
+  --color-border: #e5e4e7;
+  --color-code-bg: #f4f3ec;
+  --color-accent: #aa3bff;
+  --color-accent-bg: rgba(170, 59, 255, 0.1);
+  --color-accent-border: rgba(170, 59, 255, 0.5);
+  --color-social-bg: rgba(244, 243, 236, 0.5);
+
+  /* Fontes */
+  --font-sans: system-ui, 'Segoe UI', Roboto, sans-serif;
+  --font-heading: system-ui, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: ui-monospace, Consolas, monospace;
+
+  /* Sombras */
+  --shadow-custom: rgba(0, 0, 0, 0.1) 0 10px 15px -3px, rgba(0, 0, 0, 0.05) 0 4px 6px -2px;
+}
+
+/* Modo Dark */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-text: #9ca3af;
+    --color-text-h: #f3f4f6;
+    --color-bg: #16171d;
+    --color-border: #2e303a;
+    --color-code-bg: #1f2028;
+    --color-accent: #c084fc;
+    --color-accent-bg: rgba(192, 132, 252, 0.15);
+    --color-accent-border: rgba(192, 132, 252, 0.5);
+    --color-social-bg: rgba(47, 48, 58, 0.5);
+  }
+}
+
+@layer base {
+  body {
+    @apply m-0 bg-bg text-text font-sans text-[18px] leading-[145%];
+  }
+
+  @media (max-width: 1024px) {
+    body { @apply text-[16px]; }
+  }
+
+  h1, h2 {
+    @apply font-heading font-medium text-text-h;
+  }
+
+  h1 {
+    @apply text-[56px] tracking-[-1.68px] my-8;
+  }
+
+  @media (max-width: 1024px) {
+    h1 { @apply text-[36px] my-5; }
+  }
+
+  h2 {
+    @apply text-[24px] leading-[118%] tracking-[-0.24px] mb-2;
+  }
+
+  @media (max-width: 1024px) {
+    h2 { @apply text-[20px]; }
+  }
+
+  code {
+    @apply font-mono inline-flex rounded-[4px] text-text-h text-[15px] leading-[135%] px-2 py-1 bg-code-bg;
+  }
+}
+
+#root {
+  @apply w-[1126px] max-w-full mx-auto text-center border-x border-border min-h-[100svh] flex flex-col box-border;
+}
